@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reda Bzioui | IT Enthusiast Portfolio</title>
+    <meta name="description" content="Portfolio of Reda Bzioui - IT Enthusiast specializing in System Integration, Networking, and Application Development">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dark: #1e293b;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 2rem;
+            box-shadow: 0 4px 30px var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+        }
+
+        .lang-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .lang-toggle span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(139, 92, 246, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-greeting {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero-name {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-intro {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-img {
+            width: 320px;
+            height: 400px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px var(--shadow);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-img-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-45%, -50%);
+            width: 320px;
+            height: 400px;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--bg-card);
+            border-radius: 24px;
+            margin: 2rem auto;
+            padding: 4rem;
+            max-width: 1200px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-muted);
+        }
+
+        /* Profile Snapshot */
+        .profile-snapshot {
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .snapshot-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            color: var(--text);
+        }
+
+        .snapshot-items {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .snapshot-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .snapshot-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .snapshot-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.15rem;
+        }
+
+        .snapshot-value {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translateX(-6px);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+            color: var(--text);
+        }
+
+        .timeline-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .card-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .card-result {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.4rem 0.8rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .skill-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-group:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .skill-group-title {
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 0.75rem;
+            background: var(--bg);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Certifications */
+        .certifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .cert-item:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .cert-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 10px;
+            color: var(--success);
+            flex-shrink: 0;
+        }
+
+        .cert-name {
+            font-size: 1rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .cert-note {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(59, 130, 246, 0.05);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Group Photo */
+        .group-photo-container {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .group-photo {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+
+        .project-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Career Goal */
+        .career-goal {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem;
+        }
+
+        .career-goal-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .career-goal-text {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Languages */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .language-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .language-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .language-level {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.3rem 0.6rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .language-name {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .contact-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-text {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .contact-link svg {
+            flex-shrink: 0;
+        }
+
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: #0077b5;
+            color: white;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .linkedin-link:hover {
+            background: #005885;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 119, 181, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .footer-title {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-credit {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-img {
+                width: 260px;
+                height: 320px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .languages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-name {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                padding: 5rem 1rem 3rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            #about {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+
+            .career-goal {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-section {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">RB</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about" class="nav-link" data-i18="nav_about">About</a>
+                <a href="#education" class="nav-link" data-i18="nav_education">Education</a>
+                <a href="#experience" class="nav-link" data-i18="nav_experience">Experience</a>
+                <a href="#skills" class="nav-link" data-i18="nav_skills">Skills</a>
+                <a href="#certifications" class="nav-link" data-i18="nav_certs">Certifications</a>
+                <a href="#projects" class="nav-link" data-i18="nav_projects">Projects</a>
+                <a href="#contact" class="nav-link" data-i18="nav_contact">Contact</a>
+                <div class="lang-toggle" onclick="toggleLanguage()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span id="currentLang">EN</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting" data-i18="hero_greeting">Hello, I'm</p>
+                <h1 class="hero-name">Reda Bzioui</h1>
+                <p class="hero-title" data-i18="hero_title">IT Enthusiast | System Integration & Application Development</p>
+                <p class="hero-intro" data-i18="hero_intro">I am an IT enthusiast from Morocco with a strong interest in networking, IT infrastructure, system integration, and web development. I enjoy learning by building practical projects and continuously improving my technical skills.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <span data-i18="hero_projects">View Projects</span>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span data-i18="hero_contact">Contact</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/group-photo.jpg" alt="Reda Bzioui" class="hero-img">
+                <div class="hero-img-frame"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title" data-i18="about_title">About Me</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text animate-on-scroll">
+                <p data-i18="about_text">I am an IT enthusiast from Morocco with a background in mathematics and computer science and a growing focus on practical IT work. Over time, I discovered that my strengths and motivation are more strongly aligned with hands-on technical work, especially in IT systems, networking, troubleshooting, infrastructure, and web technologies. I enjoy solving problems, learning independently, and turning technical ideas into practical solutions.</p>
+            </div>
+            <div class="profile-snapshot animate-on-scroll">
+                <h3 class="snapshot-title" data-i18="snapshot_title">Profile Snapshot</h3>
+                <div class="snapshot-items">
+                    <div class="snapshot-item">
+                        <div class="snapshot-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="snapshot-label" data-i18="snapshot_location_label">Based in</p>
+                            <p class="snapshot-value">Morocco</p>
+                        </div>
+                    </div>
+                    <div class="snapshot-item">
+                        <div class="snapshot-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="snapshot-label" data-i18="snapshot_goal_label">Career Goal</p>
+                            <p class="snapshot-value" data-i18="snapshot_goal">IT apprenticeship in Germany</p>
+                        </div>
+                    </div>
+                    <div class="snapshot-item">
+                        <div class="snapshot-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="snapshot-label" data-i18="snapshot_focus_label">Focus Areas</p>
+                            <p class="snapshot-value">System Integration, Networking, IT Infrastructure, Web Development</p>
+                        </div>
+                    </div>
+                    <div class="snapshot-item">
+                        <div class="snapshot-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                <line x1="4" y1="22" x2="4" y2="15"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="snapshot-label" data-i18="snapshot_german_label">German Level</p>
+                            <p class="snapshot-value">B2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title" data-i18="education_title">Education</h2>
+            <p class="section-subtitle" data-i18="education_subtitle">Academic background in mathematics and computer science</p>
+        </div>
+        <div class="timeline animate-on-scroll">
+            <div class="timeline-item">
+                <p class="timeline-date">July 2020</p>
+                <h3 class="timeline-title" data-i18="edu1_title">Moroccan Baccalauréat – Sciences Mathématiques B</h3>
+                <span class="card-result" data-i18="edu1_grade">Befriedigend</span>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-date">2020 – 2024</p>
+                <h3 class="timeline-title" data-i18="edu2_title">University Studies in Mathematics & Computer Science</h3>
+                <p class="timeline-subtitle">Sidi Mohamed Ben Abdellah University, Fès / Cadi Ayyad University, Marrakesh</p>
+                <p class="timeline-description" data-i18="edu2_desc">Studied mathematics and computer science at Sidi Mohamed Ben Abdellah University in Fès and later at Cadi Ayyad University in Marrakesh. During this period, I increasingly shifted my focus toward practical IT, technical learning, and hands-on experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title" data-i18="experience_title">Experience</h2>
+            <p class="section-subtitle" data-i18="experience_subtitle">Professional journey in IT</p>
+        </div>
+        <div class="timeline animate-on-scroll">
+            <div class="timeline-item">
+                <p class="timeline-date">Since 02/2025</p>
+                <h3 class="timeline-title" data-i18="exp3_title">Technical Presales Engineer / Presales Manager – Vigon Systems</h3>
+                <p class="timeline-description" data-i18="exp3_desc">Currently working in technical presales in the field of IT infrastructure. My work includes analyzing customer requirements, proposing technical solutions, preparing technical documentation and commercial presentations, supporting offers, giving demonstrations, and coordinating with sales and technical teams.</p>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-date">11/2024 – 01/2025</p>
+                <h3 class="timeline-title" data-i18="exp2_title">IT Systems & Cybersecurity Intern – Vigon Systems</h3>
+                <p class="timeline-description" data-i18="exp2_desc">Completed an internship focused on IT systems, networking, troubleshooting, and cybersecurity fundamentals. Gained practical exposure to switching, network infrastructure, and technical support tasks.</p>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-date">04/2024 – 10/2024</p>
+                <h3 class="timeline-title" data-i18="exp1_title">Web Development Intern – INCITE Digital Performance Agency</h3>
+                <p class="timeline-description" data-i18="exp1_desc">Completed an internship in web development and gained practical exposure to web-related tasks, digital tools, and structured technical work.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title" data-i18="skills_title">Technical Skills</h2>
+            <p class="section-subtitle" data-i18="skills_subtitle">Core competencies and strengths</p>
+        </div>
+        <div class="skills-grid animate-on-scroll">
+            <div class="skill-group">
+                <h3 class="skill-group-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                    </svg>
+                    IT & Infrastructure
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">IT Systems</span>
+                    <span class="skill-tag">Networking</span>
+                    <span class="skill-tag">Troubleshooting</span>
+                    <span class="skill-tag">Windows Basics</span>
+                    <span class="skill-tag">Linux Basics</span>
+                    <span class="skill-tag">Monitoring</span>
+                    <span class="skill-tag">Cybersecurity Fundamentals</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3 class="skill-group-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    Development
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">GitHub</span>
+                    <span class="skill-tag">VS Code</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3 class="skill-group-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Strengths
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">Technical Documentation</span>
+                    <span class="skill-tag">Customer Requirement Analysis</span>
+                    <span class="skill-tag">Adaptability</span>
+                    <span class="skill-tag">Self-Learning</span>
+                    <span class="skill-tag">Team Collaboration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title" data-i18="certs_title">Certifications & Learning</h2>
+        </div>
+        <div class="certifications-list animate-on-scroll">
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="7"></circle>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                </div>
+                <span class="cert-name">Goethe German B2 Certificate</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <span class="cert-name">Foundations of Cybersecurity</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <span class="cert-name">Network Security</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                    </svg>
+                </div>
+                <span class="cert-name">Cryptography, Network Security, and Application Security</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    </svg>
+                </div>
+                <span class="cert-name">TCP/IP, Routing and Wireless Networking</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                </div>
+                <span class="cert-name">Introduction to Network Automation</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                    </svg>
+                </div>
+                <span class="cert-name">Networking Fundamentals and Physical Networks</span>
+            </div>
+        </div>
+        <p class="cert-note animate-on-scroll" data-i18="cert_note">I continuously strengthen my skills through practical learning, online courses, and project-based work.</p>
+        
+        <!-- Group Photo -->
+        <div class="group-photo-container animate-on-scroll">
+            <img src="assets/reda-portrait.jpg" alt="Reda Bzioui with team" class="group-photo">
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title" data-i18="projects_title">Projects</h2>
+            <p class="section-subtitle" data-i18="projects_subtitle">Practical implementations and hands-on work</p>
+        </div>
+        <div class="projects-grid animate-on-scroll">
+            <div class="project-card">
+                <div class="project-content">
+                    <h3 class="project-title">Network Topology Builder</h3>
+                    <p class="project-description" data-i18="project1_desc">An interactive web project that allows users to place network devices, connect them visually, validate connections, and simulate a simple topology design workflow.</p>
+                    <a href="https://brainther-cpu.netlify.app" target="_blank" class="project-link">
+                        <span data-i18="project_link">View Project</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-content">
+                    <h3 class="project-title">Color Palette Generator</h3>
+                    <p class="project-description" data-i18="project2_desc">A simple front-end project built with HTML, CSS, and JavaScript that generates random color palettes and allows users to copy color codes quickly.</p>
+                    <a href="https://brainther-cpu.github.io/color-palette-generator/" target="_blank" class="project-link">
+                        <span data-i18="project_link">View Project</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Goal Section -->
+    <div class="career-goal animate-on-scroll">
+        <h2 class="career-goal-title" data-i18="career_title">Career Goal</h2>
+        <p class="career-goal-text" data-i18="career_text">My goal is to continue growing in IT through a structured apprenticeship in Germany, especially in the areas of system integration, infrastructure, networking, and application development. I want to combine practical work, continuous learning, and long-term professional development.</p>
+    </div>
+
+    <!-- Languages Section -->
+    <section id="languages">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title" data-i18="languages_title">Languages</h2>
+        </div>
+        <div class="languages-grid animate-on-scroll">
+            <div class="language-card">
+                <p class="language-name">Arabic</p>
+                <span class="language-level">Native</span>
+            </div>
+            <div class="language-card">
+                <p class="language-name">French</p>
+                <span class="language-level">Fluent</span>
+            </div>
+            <div class="language-card">
+                <p class="language-name">English</p>
+                <span class="language-level">Fluent</span>
+            </div>
+            <div class="language-card">
+                <p class="language-name">German</p>
+                <span class="language-level">B2</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <div class="contact-section animate-on-scroll" id="contact">
+        <h2 class="contact-title" data-i18="contact_title">Get in Touch</h2>
+        <div class="contact-links">
+            <a href="mailto:gadiri12.rb@gmail.com" class="contact-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span data-i18="contact_email">gadiri12.rb@gmail.com</span>
+            </a>
+            <a href="tel:+212620337288" class="contact-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span data-i18="contact_phone">+212 620 337 288</span>
+            </a>
+        </div>
+        <p class="contact-text" data-i18="contact_text">Feel free to connect with me on LinkedIn.</p>
+        <a href="https://www.linkedin.com/in/reda-bzioui-5b0470136/" target="_blank" class="linkedin-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            LinkedIn Profile
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-name">Reda Bzioui</p>
+        <p class="footer-title">IT Enthusiast | System Integration & Application Development</p>
+        <p class="footer-credit">Built with HTML and CSS</p>
+    </footer>
+
+    <script>
+        // Bilingual Content Data
+        const translations = {
+            en: {
+                nav_about: "About",
+                nav_education: "Education",
+                nav_experience: "Experience",
+                nav_skills: "Skills",
+                nav_certs: "Certifications",
+                nav_projects: "Projects",
+                nav_contact: "Contact",
+                hero_greeting: "Hello, I'm",
+                hero_title: "IT Enthusiast | System Integration & Application Development",
+                hero_intro: "I am an IT enthusiast from Morocco with a strong interest in networking, IT infrastructure, system integration, and web development. I enjoy learning by building practical projects and continuously improving my technical skills.",
+                hero_projects: "View Projects",
+                hero_contact: "Contact",
+                about_title: "About Me",
+                about_text: "I am an IT enthusiast from Morocco with a background in mathematics and computer science and a growing focus on practical IT work. Over time, I discovered that my strengths and motivation are more strongly aligned with hands-on technical work, especially in IT systems, networking, troubleshooting, infrastructure, and web technologies. I enjoy solving problems, learning independently, and turning technical ideas into practical solutions.",
+                snapshot_title: "Profile Snapshot",
+                snapshot_location_label: "Based in",
+                snapshot_goal_label: "Career Goal",
+                snapshot_goal: "IT apprenticeship in Germany",
+                snapshot_focus_label: "Focus Areas",
+                snapshot_german_label: "German Level",
+                education_title: "Education",
+                education_subtitle: "Academic background in mathematics and computer science",
+                edu1_title: "Moroccan Baccalauréat – Sciences Mathématiques B",
+                edu1_grade: "Good / Satisfactory",
+                edu2_title: "University Studies in Mathematics & Computer Science",
+                edu2_desc: "Studied mathematics and computer science at Sidi Mohamed Ben Abdellah University in Fès and later at Cadi Ayyad University in Marrakesh. During this period, I increasingly shifted my focus toward practical IT, technical learning, and hands-on experience.",
+                experience_title: "Experience",
+                experience_subtitle: "Professional journey in IT",
+                exp1_title: "Web Development Intern – INCITE Digital Performance Agency",
+                exp1_desc: "Completed an internship in web development and gained practical exposure to web-related tasks, digital tools, and structured technical work.",
+                exp2_title: "IT Systems & Cybersecurity Intern – Vigon Systems",
+                exp2_desc: "Completed an internship focused on IT systems, networking, troubleshooting, and cybersecurity fundamentals. Gained practical exposure to switching, network infrastructure, and technical support tasks.",
+                exp3_title: "Technical Presales Engineer / Presales Manager – Vigon Systems",
+                exp3_desc: "Currently working in technical presales in the field of IT infrastructure. My work includes analyzing customer requirements, proposing technical solutions, preparing technical documentation and commercial presentations, supporting offers, giving demonstrations, and coordinating with sales and technical teams.",
+                skills_title: "Technical Skills",
+                skills_subtitle: "Core competencies and strengths",
+                certs_title: "Certifications & Learning",
+                cert_note: "I continuously strengthen my skills through practical learning, online courses, and project-based work.",
+                projects_title: "Projects",
+                projects_subtitle: "Practical implementations and hands-on work",
+                project1_desc: "An interactive web project that allows users to place network devices, connect them visually, validate connections, and simulate a simple topology design workflow.",
+                project2_desc: "A simple front-end project built with HTML, CSS, and JavaScript that generates random color palettes and allows users to copy color codes quickly.",
+                project_link: "View Project",
+                career_title: "Career Goal",
+                career_text: "My goal is to continue growing in IT through a structured apprenticeship in Germany, especially in the areas of system integration, infrastructure, networking, and application development. I want to combine practical work, continuous learning, and long-term professional development.",
+                languages_title: "Languages",
+                contact_title: "Get in Touch",
+                contact_email: "gadiri12.rb@gmail.com",
+                contact_phone: "+212 620 337 288",
+                contact_text: "Feel free to connect with me on LinkedIn."
+            },
+            de: {
+                nav_about: "Über mich",
+                nav_education: "Ausbildung",
+                nav_experience: "Erfahrung",
+                nav_skills: "Fähigkeiten",
+                nav_certs: "Zertifikate",
+                nav_projects: "Projekte",
+                nav_contact: "Kontakt",
+                hero_greeting: "Hallo, ich bin",
+                hero_title: "IT-Begeisterter | Systemintegration & Anwendungsentwicklung",
+                hero_intro: "Ich bin ein IT-begeisterter Bewerber aus Marokko mit großem Interesse an Netzwerken, IT-Infrastruktur, Systemintegration und Webentwicklung. Ich lerne besonders gerne durch praktische Projekte und die kontinuierliche Weiterentwicklung meiner technischen Fähigkeiten.",
+                hero_projects: "Projekte ansehen",
+                hero_contact: "Kontakt",
+                about_title: "Über mich",
+                about_text: "Ich bin ein IT-begeisterter Bewerber aus Marokko mit einem Hintergrund in Mathematik und Informatik und einem wachsenden Fokus auf praxisnahe IT-Arbeit. Mit der Zeit habe ich festgestellt, dass meine Stärken und meine Motivation besonders im praktischen technischen Bereich liegen, vor allem bei IT-Systemen, Netzwerken, Troubleshooting, Infrastruktur und Webtechnologien. Ich arbeite gerne lösungsorientiert, lerne eigenständig und setze technische Ideen in praktische Lösungen um.",
+                snapshot_title: "Profil-Übersicht",
+                snapshot_location_label: "Wohnort",
+                snapshot_goal_label: "Karriereziel",
+                snapshot_goal: "Ausbildung in Deutschland",
+                snapshot_focus_label: "Schwerpunkte",
+                snapshot_german_label: "Deutschniveau",
+                education_title: "Ausbildung",
+                education_subtitle: "Akademischer Hintergrund in Mathematik und Informatik",
+                edu1_title: "Marokkanisches Baccalauréat – Sciences Mathématiques B",
+                edu1_grade: "Befriedigend",
+                edu2_title: "Studium Mathematik & Informatik",
+                edu2_desc: "Studium im Bereich Mathematik und Informatik an der Sidi Mohamed Ben Abdellah Universität in Fès und später an der Cadi Ayyad Universität in Marrakesch. In dieser Zeit verlagerte sich mein Fokus zunehmend auf praxisnahe IT-Themen, technisches Lernen und praktische Erfahrungen.",
+                experience_title: "Erfahrung",
+                experience_subtitle: "Beruflicher Werdegang in der IT",
+                exp1_title: "Webentwickler-Praktikant – INCITE Digital Performance Agency",
+                exp1_desc: "Praktikum im Bereich Webentwicklung mit praktischen Einblicken in webbezogene Aufgaben, digitale Werkzeuge und strukturiertes technisches Arbeiten.",
+                exp2_title: "IT-Systeme & Cybersicherheit Praktikant – Vigon Systems",
+                exp2_desc: "Praktikum im Bereich IT-Systeme und Cybersicherheit mit Schwerpunkten auf Netzwerken, Troubleshooting und Cybersecurity-Grundlagen. Praktische Einblicke in Switching, Netzwerkinfrastruktur und technische Support-Aufgaben.",
+                exp3_title: "Technical Presales Engineer / Presales Manager – Vigon Systems",
+                exp3_desc: "Seit 02/2025 arbeite ich im technischen Presales im Bereich IT-Infrastruktur. Zu meinen Aufgaben gehören die Analyse von Kundenanforderungen, die Ausarbeitung technischer Lösungen, die Erstellung technischer Dokumentationen und Präsentationen, die Unterstützung von Angeboten, die Durchführung von Demos sowie die Abstimmung mit Vertriebs- und Technikteams.",
+                skills_title: "Technische Fähigkeiten",
+                skills_subtitle: "Kompetenzen und Stärken",
+                certs_title: "Zertifikate & Weiterbildung",
+                cert_note: "Ich erweitere meine Kenntnisse kontinuierlich durch praxisnahes Lernen, Online-Kurse und projektbasiertes Arbeiten.",
+                projects_title: "Projekte",
+                projects_subtitle: "Praktische Umsetzungen und praktische Arbeit",
+                project1_desc: "Ein interaktives Webprojekt, mit dem Nutzer Netzwerkgeräte platzieren, visuell verbinden, Verbindungen validieren und einen einfachen Topologie-Workflow simulieren können.",
+                project2_desc: "Ein einfaches Frontend-Projekt mit HTML, CSS und JavaScript, das zufällige Farbpaletten generiert und das schnelle Kopieren von Farbwerten ermöglicht.",
+                project_link: "Projekt ansehen",
+                career_title: "Karriereziel",
+                career_text: "Mein Ziel ist es, mich durch eine strukturierte Ausbildung in Deutschland im IT-Bereich weiterzuentwickeln, besonders in den Bereichen Systemintegration, Infrastruktur, Netzwerke und Anwendungsentwicklung. Ich möchte praktische Arbeit, kontinuierliches Lernen und langfristige berufliche Entwicklung miteinander verbinden.",
+                languages_title: "Sprachen",
+                contact_title: "Kontakt",
+                contact_email: "gadiri12.rb@gmail.com",
+                contact_phone: "+212 620 337 288",
+                contact_text: "Ich freue mich über eine Vernetzung auf LinkedIn."
+            }
+        };
+
+        // Current Language State
+        let currentLang = 'en';
+
+        // Language Toggle Function
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'de' : 'en';
+            document.getElementById('currentLang').textContent = currentLang.toUpperCase();
+            updateContent();
+        }
+
+        // Update All Content
+        function updateContent() {
+            document.querySelectorAll('[data-i18]').forEach(element => {
+                const key = element.getAttribute('data-i18');
+                if (translations[currentLang][key]) {
+                    element.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            const windowHeight = window.innerHeight;
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const triggerPoint = windowHeight * 0.85;
+
+                if (elementTop < triggerPoint) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Initial Animation Trigger
+        window.addEventListener('scroll', handleScrollAnimation);
+        window.addEventListener('load', handleScrollAnimation);
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navLinks = document.getElementById('navLinks');
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+            if (!navLinks.contains(e.target) && !mobileBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
